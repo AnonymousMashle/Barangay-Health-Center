@@ -1,0 +1,7 @@
+# Do not show folder contents if there is no index file
+Options -Indexes
+
+# Do not allow downloading hidden files such as .gitignore
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

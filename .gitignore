@@ -1,0 +1,4 @@
+# Files that should not be uploaded to GitHub
+*.log
+.DS_Store
+Thumbs.db

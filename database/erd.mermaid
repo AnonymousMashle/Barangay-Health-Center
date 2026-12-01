@@ -1,0 +1,29 @@
+erDiagram
+    roles ||--o{ users : "has"
+    roles ||--o{ role_permissions : "grants"
+    permissions ||--o{ role_permissions : "granted to"
+    residents |o--o| users : "resident account"
+    users ||--o{ audit_logs : "performs"
+
+    households ||--o{ residents : "has members"
+    residents ||--o| health_profiles : "has"
+    residents ||--o{ consultations : "receives"
+    residents ||--o{ vaccination_records : "receives"
+    vaccine_types ||--o{ vaccination_records : "type of"
+
+    residents ||--o{ pregnancy_records : "mother"
+    pregnancy_records ||--o{ prenatal_visits : "has"
+    residents ||--o| child_health_records : "child"
+    residents |o--o{ child_health_records : "mother of"
+    child_health_records ||--o{ child_health_visits : "has"
+
+    medicines ||--o{ medicine_batches : "delivered as"
+    medicine_batches ||--o{ medicine_transactions : "history"
+    residents |o--o{ medicine_transactions : "receives"
+
+    residents ||--o{ appointments : "books"
+
+    users ||--o{ consultations : "created by"
+    users ||--o{ vaccination_records : "administered by"
+    users ||--o{ medicine_transactions : "performed by"
+    users ||--o{ appointments : "requested/handled by"

@@ -1,0 +1,2 @@
+# Block direct access from the browser (PHP can still include these files)
+Require all denied

@@ -1,0 +1,143 @@
+/* ============================================================
+   File: assets/css/style.css
+   Healthcare look: blue, white and light green.
+   ============================================================ */
+
+:root {
+    --bh-blue:        #1565c0;
+    --bh-blue-dark:   #0d47a1;
+    --bh-green:       #43a047;
+    --bh-green-light: #e8f5e9;
+    --bh-bg:          #f3f8f5;
+    --bh-border:      #dbe7df;
+
+    /* Make Bootstrap's "primary" color our blue */
+    --bs-primary:     #1565c0;
+    --bs-primary-rgb: 21, 101, 192;
+    --bs-link-color:  #1565c0;
+    --bs-link-hover-color: #0d47a1;
+}
+
+body {
+    background-color: var(--bh-bg);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+    --bs-btn-bg: var(--bh-blue);
+    --bs-btn-border-color: var(--bh-blue);
+    --bs-btn-hover-bg: var(--bh-blue-dark);
+    --bs-btn-hover-border-color: var(--bh-blue-dark);
+    --bs-btn-active-bg: var(--bh-blue-dark);
+    --bs-btn-active-border-color: var(--bh-blue-dark);
+    --bs-btn-disabled-bg: var(--bh-blue);
+    --bs-btn-disabled-border-color: var(--bh-blue);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--bh-blue);
+    --bs-btn-border-color: var(--bh-blue);
+    --bs-btn-hover-bg: var(--bh-blue);
+    --bs-btn-hover-border-color: var(--bh-blue);
+    --bs-btn-active-bg: var(--bh-blue-dark);
+    --bs-btn-active-border-color: var(--bh-blue-dark);
+}
+.btn-success {
+    --bs-btn-bg: var(--bh-green);
+    --bs-btn-border-color: var(--bh-green);
+    --bs-btn-hover-bg: #388e3c;
+    --bs-btn-hover-border-color: #388e3c;
+    --bs-btn-active-bg: #2e7d32;
+    --bs-btn-active-border-color: #2e7d32;
+}
+
+/* ---------- Top navbar ---------- */
+.bg-bh-blue { background-color: var(--bh-blue); }
+.app-navbar { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); }
+
+/* ---------- Layout ---------- */
+.app-wrapper { min-height: calc(100vh - 56px - 52px); }
+.main-content { min-width: 0; }   /* lets wide tables scroll instead of stretching the page */
+.page-title { color: var(--bh-blue-dark); font-weight: 600; }
+
+/* ---------- Sidebar ---------- */
+.sidebar-user { background: var(--bh-green-light); border-bottom: 1px solid var(--bh-border); }
+
+.sidebar-link {
+    color: #37474f;
+    border-radius: 0.5rem;
+    margin-top: 0.25rem;
+    padding: 0.6rem 0.9rem;
+}
+.sidebar-link:hover { background: var(--bh-green-light); color: var(--bh-blue-dark); }
+.sidebar-link.active {
+    background: var(--bh-blue);
+    color: #fff;
+    font-weight: 600;
+}
+
+/* On large screens the sidebar is a fixed-width column.
+   On small screens Bootstrap turns it into a slide-in menu. */
+@media (min-width: 992px) {
+    .sidebar-col {
+        width: 250px;
+        flex: 0 0 250px;
+        background: #fff;
+        border-right: 1px solid var(--bh-border);
+    }
+    .sidebar-col .offcanvas-lg {
+        position: sticky;
+        top: 56px;
+        max-height: calc(100vh - 56px);
+        overflow-y: auto;
+    }
+}
+
+/* ---------- Cards for statistics ---------- */
+.stat-card {
+    border: 0;
+    border-left: 5px solid var(--bh-blue);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.stat-card.green  { border-left-color: var(--bh-green); }
+.stat-card.orange { border-left-color: #fb8c00; }
+.stat-card.red    { border-left-color: #e53935; }
+.stat-card .stat-number { font-size: 1.9rem; font-weight: 700; color: var(--bh-blue-dark); }
+.stat-card .stat-label  { color: #607d8b; font-size: 0.9rem; }
+
+/* ---------- Generic cards and tables ---------- */
+.card { border-radius: 0.75rem; border-color: var(--bh-border); }
+.card-header { background: var(--bh-green-light); font-weight: 600; border-bottom-color: var(--bh-border); }
+.table thead th { background: var(--bh-green-light); color: var(--bh-blue-dark); white-space: nowrap; }
+.table-responsive { border-radius: 0.5rem; }
+
+/* ---------- Forms ---------- */
+.form-label { font-weight: 600; }
+.required-mark { color: #e53935; }
+
+/* ---------- Footer ---------- */
+.app-footer { border-top: 1px solid var(--bh-border); background: #fff; }
+
+/* ---------- Printing (used later for report export to PDF) ---------- */
+@media print {
+    .app-navbar, .sidebar-col, .app-footer, .no-print { display: none !important; }
+    body { background: #fff; }
+    .main-content { padding: 0 !important; }
+}
+
+/* ---------- Login / register / privacy pages (no sidebar) ---------- */
+.auth-card      { max-width: 440px; margin: 2rem auto 0; }
+.auth-card-wide { max-width: 800px; }
+.auth-logo      { font-size: 3rem; color: var(--bh-blue); }
+
+/* ---------- Reports ---------- */
+.chart-box { position: relative; height: 260px; }
+.print-only, .print-restricted { display: none; }
+@media print {
+    .print-only { display: block; margin-bottom: 1rem; }
+    .print-restricted { display: block; }
+    .no-print-report { display: none !important; }
+    .card { break-inside: avoid; }
+}
